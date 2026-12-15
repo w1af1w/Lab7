@@ -1,0 +1,53 @@
+
+name: Code Coverage
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    name: Сборка Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Восстановление зависимостей
+        run: dotnet restore Lab7.sln
+
+      - name: Сборка проекта
+        run: dotnet build Lab7.sln --configuration Release --no-restore
+
+  test:
+    name: Тестирование и покрытие кода
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Восстановление зависимостей
+        run: dotnet restore Lab7.sln
+
+      - name: Запуск тестов с покрытием
+        run: dotnet test Lab7.sln --configuration Release --collect:"XPlat Code Coverage"
+
+      - name: Сохранение отчёта о покрытии
+        uses: actions/upload-artifact@v4
+        with:
+          name: code-coverage
+          path: '**/TestResults/**/coverage.cobertura.xml'
+          if-no-files-found: error

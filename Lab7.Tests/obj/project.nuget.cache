@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "+8t9R8GPMnE=",
+  "dgSpecHash": "pSBWCGWwGHk=",
   "success": true,
   "projectFilePath": "C:\\Users\\alena\\Desktop\\Lab7\\Lab7.Tests\\Lab7.Tests.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\alena\\.nuget\\packages\\coverlet.collector\\6.0.2\\coverlet.collector.6.0.2.nupkg.sha512",
+    "C:\\Users\\alena\\.nuget\\packages\\coverlet.collector\\10.1.1\\coverlet.collector.10.1.1.nupkg.sha512",
     "C:\\Users\\alena\\.nuget\\packages\\microsoft.codecoverage\\17.12.0\\microsoft.codecoverage.17.12.0.nupkg.sha512",
     "C:\\Users\\alena\\.nuget\\packages\\microsoft.net.test.sdk\\17.12.0\\microsoft.net.test.sdk.17.12.0.nupkg.sha512",
     "C:\\Users\\alena\\.nuget\\packages\\microsoft.testplatform.objectmodel\\17.12.0\\microsoft.testplatform.objectmodel.17.12.0.nupkg.sha512",

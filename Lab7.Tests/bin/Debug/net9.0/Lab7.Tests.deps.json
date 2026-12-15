@@ -10,7 +10,7 @@
         "dependencies": {
           "Lab7.Core": "1.0.0",
           "Microsoft.NET.Test.Sdk": "17.12.0",
-          "coverlet.collector": "6.0.2",
+          "coverlet.collector": "10.1.1",
           "xunit": "2.9.2",
           "xunit.runner.visualstudio": "2.8.2"
         },
@@ -18,7 +18,7 @@
           "Lab7.Tests.dll": {}
         }
       },
-      "coverlet.collector/6.0.2": {},
+      "coverlet.collector/10.1.1": {},
       "Microsoft.CodeCoverage/17.12.0": {
         "runtime": {
           "lib/netcoreapp3.1/Microsoft.VisualStudio.CodeCoverage.Shim.dll": {
@@ -357,12 +357,12 @@
       "serviceable": false,
       "sha512": ""
     },
-    "coverlet.collector/6.0.2": {
+    "coverlet.collector/10.1.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-bJShQ6uWRTQ100ZeyiMqcFlhP7WJ+bCuabUs885dJiBEzMsJMSFr7BOyeCw4rgvQokteGi5rKQTlkhfQPUXg2A==",
-      "path": "coverlet.collector/6.0.2",
-      "hashPath": "coverlet.collector.6.0.2.nupkg.sha512"
+      "sha512": "sha512-iRWGpNzKG6/pA0VzAt+WDzFAPMHvs/E4ZxeSYiEaAa7MzFhAcWcIWd7RDNLhCBenpSNdJCwm42UcQP4nGUbwJQ==",
+      "path": "coverlet.collector/10.1.1",
+      "hashPath": "coverlet.collector.10.1.1.nupkg.sha512"
     },
     "Microsoft.CodeCoverage/17.12.0": {
       "type": "package",

@@ -100,3 +100,4 @@ C:\Users\alena\Desktop\Lab7\Lab7.Tests\obj\Debug\net9.0\refint\Lab7.Tests.dll
 C:\Users\alena\Desktop\Lab7\Lab7.Tests\obj\Debug\net9.0\Lab7.Tests.pdb
 C:\Users\alena\Desktop\Lab7\Lab7.Tests\obj\Debug\net9.0\Lab7.Tests.genruntimeconfig.cache
 C:\Users\alena\Desktop\Lab7\Lab7.Tests\obj\Debug\net9.0\ref\Lab7.Tests.dll
+C:\Users\alena\Desktop\Lab7\Lab7.Tests\obj\Debug\net9.0\Lab7.Tests.sourcelink.json

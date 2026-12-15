@@ -9,3 +9,4 @@ C:\Users\alena\Desktop\Lab7\Lab7.Core\obj\Debug\net9.0\Lab7.Core.dll
 C:\Users\alena\Desktop\Lab7\Lab7.Core\obj\Debug\net9.0\refint\Lab7.Core.dll
 C:\Users\alena\Desktop\Lab7\Lab7.Core\obj\Debug\net9.0\Lab7.Core.pdb
 C:\Users\alena\Desktop\Lab7\Lab7.Core\obj\Debug\net9.0\ref\Lab7.Core.dll
+C:\Users\alena\Desktop\Lab7\Lab7.Core\obj\Debug\net9.0\Lab7.Core.sourcelink.json
