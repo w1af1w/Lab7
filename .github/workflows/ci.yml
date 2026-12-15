@@ -1,5 +1,5 @@
 
-name: Sequential CI
+name: Parallel CI
 
 on:
   push:
@@ -8,9 +8,13 @@ on:
     branches: [main]
 
 jobs:
-  build:
-    name: Сборка проекта
+  test:
+    name: Тестирование (${{ matrix.configuration }})
     runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        configuration: [Debug, Release]
 
     steps:
       - name: Получение исходного кода
@@ -24,22 +28,5 @@ jobs:
       - name: Восстановление зависимостей
         run: dotnet restore Lab7.sln
 
-      - name: Сборка проекта
-        run: dotnet build Lab7.sln --configuration Debug --no-restore
-
-  test:
-    name: Тестирование проекта
-    needs: build
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Получение исходного кода
-        uses: actions/checkout@v4
-
-      - name: Установка .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '9.0.x'
-
-      - name: Тестирование
-        run: dotnet test Lab7.sln --configuration Debug
+      - name: Сборка и тестирование
+        run: dotnet test Lab7.sln --configuration ${{ matrix.configuration }}
