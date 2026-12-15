@@ -1,0 +1,42 @@
+
+name: Build and Test Artifacts
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Сборка и тестирование (${{ matrix.configuration }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        configuration: [Debug, Release]
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Восстановление зависимостей
+        run: dotnet restore Lab7.sln
+
+      - name: Сборка проекта
+        run: dotnet build Lab7.sln --configuration ${{ matrix.configuration }} --no-restore
+
+      - name: Тестирование проекта
+        run: dotnet test Lab7.sln --configuration ${{ matrix.configuration }} --no-build
+
+      - name: Сохранение артефакта
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ matrix.configuration }}
+          path: |
+            Lab7.App/bin/${{ matrix.configuration }}/net9.0/
+            Lab7.Core/bin/${{ matrix.configuration }}/net9.0/
+          if-no-files-found: error
