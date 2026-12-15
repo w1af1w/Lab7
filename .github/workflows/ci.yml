@@ -1,5 +1,4 @@
-
-name: Parallel CI
+name: Combined CI
 
 on:
   push:
@@ -8,13 +7,9 @@ on:
     branches: [main]
 
 jobs:
-  test:
-    name: Тестирование (${{ matrix.configuration }})
+  build:
+    name: Сборка проекта
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        configuration: [Debug, Release]
 
     steps:
       - name: Получение исходного кода
@@ -28,5 +23,39 @@ jobs:
       - name: Восстановление зависимостей
         run: dotnet restore Lab7.sln
 
-      - name: Сборка и тестирование
-        run: dotnet test Lab7.sln --configuration ${{ matrix.configuration }}
+      - name: Сборка проекта
+        run: dotnet build Lab7.sln --configuration Release --no-restore
+
+  test:
+    name: Тестирование проекта
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Тестирование
+        run: dotnet test Lab7.sln --configuration Release
+
+  analyze:
+    name: Анализ кода
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Проверка форматирования
+        run: dotnet format Lab7.sln --verify-no-changes --no-restore
