@@ -1,0 +1,45 @@
+
+name: Sequential CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Сборка проекта
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Восстановление зависимостей
+        run: dotnet restore Lab7.sln
+
+      - name: Сборка проекта
+        run: dotnet build Lab7.sln --configuration Debug --no-restore
+
+  test:
+    name: Тестирование проекта
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Тестирование
+        run: dotnet test Lab7.sln --configuration Debug
